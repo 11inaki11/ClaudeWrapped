@@ -2,8 +2,16 @@
   "name": "claude-wrapped",
   "description": "Your year with Claude, Spotify-Wrapped style: 14 vertical images and an optional video, generated locally from your Claude Code history.",
   "version": "1.0.0",
-  "author": { "name": "11inaki11" },
+  "author": {
+    "name": "11inaki11"
+  },
   "homepage": "https://github.com/11inaki11/ClaudeWrapped",
   "repository": "https://github.com/11inaki11/ClaudeWrapped",
-  "keywords": ["wrapped", "year-in-review", "stats", "skill"]
+  "keywords": [
+    "wrapped",
+    "year-in-review",
+    "stats",
+    "skill"
+  ],
+  "license": "MIT"
 }

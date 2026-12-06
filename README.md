@@ -145,4 +145,8 @@ build.mjs         bundles everything into web/index.html and the skill
 node build.mjs
 ```
 
-No dependencies. Fonts: Fraunces, DM Sans and DM Mono, under the SIL Open Font License.
+No dependencies.
+
+## License
+
+[MIT](LICENSE). The bundled fonts (Fraunces, DM Sans and DM Mono) are under the SIL Open Font License.
