@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Wrapped — tu año con Claude</title>
+<meta name="description" content="Tu año con Claude, envuelto en colores: tokens, proyectos, herramientas, madrugadas y tu arquetipo. Todo se calcula en tu navegador.">
+<meta property="og:title" content="Claude Wrapped">
+<meta property="og:description" content="Tu año con Claude, envuelto en colores. Todo se calcula en tu navegador.">
+<meta name="theme-color" content="#141413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141413'/%3E%3Cg fill='%23D97757'%3E%3Crect x='29' y='8' width='6' height='48' rx='3'/%3E%3Crect x='29' y='8' width='6' height='48' rx='3' transform='rotate(45 32 32)'/%3E%3Crect x='29' y='8' width='6' height='48' rx='3' transform='rotate(90 32 32)'/%3E%3Crect x='29' y='8' width='6' height='48' rx='3' transform='rotate(135 32 32)'/%3E%3C/g%3E%3C/svg%3E">
+<style>/*__FONTS__*/</style>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+
+<!-- ───────────── landing ───────────── -->
+<main id="landing" class="screen">
+  <header class="topbar">
+    <span class="brand"><span class="spark" aria-hidden="true"></span>Claude Wrapped</span>
+    <span class="topbar-right">
+      <button class="chip" id="langBtn" type="button" aria-label="Language">EN</button>
+    </span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker" data-i18n="kicker">Tu año con</p>
+      <h1 class="title" aria-label="Claude Wrapped">
+        <span class="t-claude">Claude</span>
+        <span class="t-wrapped">Wrapped</span>
+        <span class="t-year" id="heroYear">2026</span>
+      </h1>
+      <p class="lede" data-i18n="lede">Tokens, proyectos, herramientas, madrugadas y tu arquetipo. Tu año con Claude convertido en historias verticales listas para compartir.</p>
+
+      <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dropHelp">
+        <div class="drop-inner">
+          <strong class="drop-title" data-i18n="dropTitle">Suelta aquí tus datos</strong>
+          <span class="drop-sub" id="dropHelp" data-i18n="dropSub">Una carpeta, un .zip o un wrapped.json</span>
+          <div class="drop-actions">
+            <button class="btn btn-ink" id="pickFolder" type="button" data-i18n="pickFolder">Elegir carpeta</button>
+            <button class="btn btn-ink" id="pickFile" type="button" data-i18n="pickFile">Elegir archivo</button>
+            <button class="btn btn-lime" id="demoBtn" type="button" data-i18n="demo">Ver una demo</button>
+          </div>
+        </div>
+      </div>
+      <p class="privacy" data-i18n="privacy">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p>
+    </div>
+
+    <div class="fan" id="fan" aria-hidden="true">
+      <canvas class="fan-card fan-a" width="540" height="960"></canvas>
+      <canvas class="fan-card fan-b" width="540" height="960"></canvas>
+      <canvas class="fan-card fan-c" width="540" height="960"></canvas>
+    </div>
+  </section>
+
+  <section class="ways" aria-labelledby="waysTitle">
+    <h2 id="waysTitle" data-i18n="waysTitle">Tres formas de traer tus datos</h2>
+    <div class="way-grid">
+      <article class="way way-a">
+        <span class="way-n">1</span>
+        <h3 data-i18n="way1Title">Claude Code, sin instalar nada</h3>
+        <p data-i18n-html="way1Body">Pulsa <b>Elegir carpeta</b> y selecciona <code>~/.claude/projects</code>. En el selector de macOS, <kbd>⌘</kbd><kbd>⇧</kbd><kbd>G</kbd> te deja escribir la ruta. En Windows está en <code>%USERPROFILE%\.claude\projects</code>.</p>
+      </article>
+      <article class="way way-b">
+        <span class="way-n">2</span>
+        <h3 data-i18n="way2Title">La skill, con todo incluido</h3>
+        <p data-i18n-html="way2Body">Instala la skill y escribe <code>/claude-wrapped</code> en Claude Code. Genera las imágenes en una carpeta y un <code>wrapped.json</code> que puedes soltar aquí.</p>
+      </article>
+      <article class="way way-c">
+        <span class="way-n">3</span>
+        <h3 data-i18n="way3Title">claude.ai (web y móvil)</h3>
+        <p data-i18n-html="way3Body">En claude.ai ve a <b>Ajustes → Privacidad → Exportar datos</b>. Te llega un <code>.zip</code> por correo: suéltalo aquí tal cual. Puedes combinarlo con lo de Claude Code.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span data-i18n="footNote">Proyecto no oficial hecho por fans. Sin relación con Anthropic ni con Spotify.</span>
+  </footer>
+</main>
+
+<!-- ───────────── loading ───────────── -->
+<div id="loading" class="screen" hidden>
+  <div class="loader">
+    <div class="loader-spark" aria-hidden="true"></div>
+    <p class="loader-title" data-i18n="loadingTitle">Envolviendo tu año…</p>
+    <p class="loader-sub" id="loadingSub" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- ───────────── viewer ───────────── -->
+<div id="viewer" class="screen" hidden>
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <canvas id="canvas" width="1080" height="1920"></canvas>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <button class="tap tap-prev" id="tapPrev" type="button" aria-label="Anterior"></button>
+      <button class="tap tap-next" id="tapNext" type="button" aria-label="Siguiente"></button>
+      <div class="rec" id="rec" hidden><span class="rec-dot"></span><span id="recText">REC</span></div>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="panel-head">
+      <span class="brand"><span class="spark" aria-hidden="true"></span>Claude Wrapped</span>
+      <button class="chip" id="langBtn2" type="button" aria-label="Language">EN</button>
+    </div>
+
+    <div class="panel-nav">
+      <button class="btn btn-ghost" id="prevBtn" type="button" aria-label="Anterior">←</button>
+      <button class="btn btn-ghost" id="playBtn" type="button" data-i18n="pause">Pausa</button>
+      <button class="btn btn-ghost" id="nextBtn" type="button" aria-label="Siguiente">→</button>
+      <span class="counter" id="counter">1 / 14</span>
+    </div>
+
+    <div class="panel-group">
+      <button class="btn btn-lime btn-wide" id="dlAll" type="button" data-i18n="dlAll">Descargar todas (.zip)</button>
+      <div class="btn-row">
+        <button class="btn btn-cream" id="dlOne" type="button" data-i18n="dlOne">Esta imagen</button>
+        <button class="btn btn-cream" id="shareBtn" type="button" data-i18n="share">Compartir</button>
+      </div>
+      <button class="btn btn-cream btn-wide" id="videoBtn" type="button" data-i18n="video">Grabar vídeo</button>
+      <p class="hint" id="status" aria-live="polite"></p>
+    </div>
+
+    <div class="panel-group">
+      <label class="field">
+        <span data-i18n="nameLabel">Tu nombre en las imágenes</span>
+        <input id="nameInput" type="text" maxlength="28" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="check"><input type="checkbox" id="hidePrompts"><span data-i18n="hidePrompts">Ocultar el texto de mis prompts</span></label>
+      <label class="check"><input type="checkbox" id="hideCost"><span data-i18n="hideCost">Ocultar la estimación en dólares</span></label>
+    </div>
+
+    <div class="panel-group panel-foot">
+      <button class="link" id="saveJson" type="button" data-i18n="saveJson">Guardar wrapped.json</button>
+      <button class="link" id="resetBtn" type="button" data-i18n="reset">Cargar otros datos</button>
+    </div>
+  </aside>
+</div>
+
+<input type="file" id="folderInput" webkitdirectory multiple hidden>
+<input type="file" id="fileInput" multiple accept=".json,.jsonl,.zip,application/json,application/zip" hidden>
+
+<script id="cw-data" type="application/json">null</script>
+<script>/*__JS__*/</script>
+</body>
+</html>

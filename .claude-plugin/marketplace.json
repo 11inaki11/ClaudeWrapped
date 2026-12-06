@@ -1,0 +1,16 @@
+{
+  "name": "claude-wrapped",
+  "owner": {
+    "name": "11inaki11"
+  },
+  "plugins": [
+    {
+      "name": "claude-wrapped",
+      "source": "./",
+      "description": "Your year with Claude, Spotify-Wrapped style: 14 vertical images and an optional video, generated locally from your Claude Code history."
+    }
+  ],
+  "metadata": {
+    "description": "Claude Wrapped: a year-in-review skill for Claude Code."
+  }
+}

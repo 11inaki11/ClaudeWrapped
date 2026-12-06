@@ -1,0 +1,7 @@
+# generated output: it holds personal data, never commit it
+claude-wrapped-20*/
+wrapped.json
+*.mp4
+dist/
+.DS_Store
+node_modules/
